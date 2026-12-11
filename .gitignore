@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+*.pem
+awscliv2.zip
+aws/
+kubectl
+kubectl.sha256
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

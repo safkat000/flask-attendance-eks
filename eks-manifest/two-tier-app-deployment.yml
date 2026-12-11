@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: two-tier-app
+  namespace: two-tier-ns
+  labels:
+    app: two-tier-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: two-tier-app
+  template:
+    metadata:
+      labels:
+        app: two-tier-app
+    spec:
+      containers:
+        - name: two-tier-app
+          image: <your-dockerhub-username>/flask-attendance-app:latest  # same image the CI workflow pushes
+          env:
+            - name: DB_HOST
+              value: mysql # name of the MySQL Service (mysql-svc.yml); Kubernetes DNS resolves it inside the namespace
+            - name: DB_USER # read by app/database.py
+              value: "root"
+            - name: DB_PASSWORD
+              value: "root"
+            - name: DB_NAME
+              value: "attendance_db"
+          ports:
+            - containerPort: 5000
+          imagePullPolicy: Always

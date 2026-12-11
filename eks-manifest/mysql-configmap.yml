@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-initdb-config
+  namespace: two-tier-ns
+data:
+  init.sql: |
+    CREATE DATABASE IF NOT EXISTS attendance_db;
+    USE attendance_db;
